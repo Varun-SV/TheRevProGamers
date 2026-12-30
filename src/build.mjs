@@ -187,6 +187,14 @@ async function build() {
   const pages = loadPages();
   const gear = loadGear();
   const data = loadAllData();
+  // Join from the public list only. A write-up cannot add a repository.
+  for (const repo of data.github.repos) {
+    const article = posts.find(p => p.type === 'project' && p.repo === repo.url);
+    if (article) {
+      repo.articleUrl = article.url;
+      repo.description ||= article.description;
+    }
+  }
   const tags = collectTags(posts);
 
   const reviews = posts.filter((p) => p.isReview);
@@ -404,7 +412,7 @@ async function build() {
     youtube: data.youtube._source,
     patreon: data.patreon._source,
     github: data.github._source,
-  }).filter(([, src]) => src !== 'generated');
+  }).filter(([, src]) => src === 'fallback');
 
   if (fallbacks.length) {
     console.log(

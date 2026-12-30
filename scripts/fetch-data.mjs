@@ -9,8 +9,10 @@
  *   npm run fetch
  */
 
+import { rmSync } from 'node:fs';
+import { join } from 'node:path';
 import { config, enabled } from '../src/lib/config.mjs';
-import { writeDataset } from '../src/lib/data.mjs';
+import { GENERATED_DIR, writeDataset } from '../src/lib/data.mjs';
 import { fetchYouTube } from '../src/integrations/youtube.mjs';
 import { fetchPatreon } from '../src/integrations/patreon.mjs';
 import { fetchGitHub } from '../src/integrations/github.mjs';
@@ -20,15 +22,8 @@ const PINNED_REPOS = (process.env.PINNED_REPOS || '')
   .map((s) => s.trim())
   .filter(Boolean);
 
-/**
- * Only a *successful* fetch is written to disk.
- *
- * Writing a failed result would shadow the committed fallback data (generated
- * wins over fallback in loadDataset), so one flaky API call would blank a whole
- * section of the site — and any previously-good generated data would be lost
- * too. On failure we leave whatever is already there and let the build fall
- * back on its own.
- */
+// Keep previous video and supporter data on failure. GitHub is different:
+// a repository may have become private since the last successful refresh.
 async function run(name, label, fn) {
   process.stdout.write(`→ ${label}… `);
   try {
@@ -38,10 +33,10 @@ async function run(name, label, fn) {
       console.log('ok');
       return true;
     }
-    console.log(`skipped (${result.error || 'not configured'}) — keeping existing data`);
+    console.log(`skipped (${result.error || 'not configured'})`);
     return false;
   } catch (err) {
-    console.log(`failed (${err.message}) — keeping existing data`);
+    console.log(`failed (${err.message})`);
     return false;
   }
 }
@@ -49,6 +44,7 @@ async function run(name, label, fn) {
 async function main() {
   console.log(`\nFetching integration data for ${config.siteName}\n`);
 
+  rmSync(join(GENERATED_DIR, 'github.json'), { force: true });
   const results = await Promise.all([
     run('youtube', 'YouTube', () => fetchYouTube({ limit: 12 })),
     run('github', 'GitHub projects', () => fetchGitHub({ limit: 24, pinned: PINNED_REPOS })),

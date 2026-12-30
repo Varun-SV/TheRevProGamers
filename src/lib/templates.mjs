@@ -271,8 +271,9 @@ function gaugeCard(post) {
 /** One repo, rendered as a couple of faux terminal lines. */
 function termLine(repo) {
   const stats = [repo.language, `★ ${repo.stars}`, `⑂ ${repo.forks}`].filter(Boolean).join('  ·  ');
-  return `<div class="cmd"><span class="p">$</span> cd ~/projects/<span class="path"><a href="${esc(repo.url)}" target="_blank" rel="noopener">${esc(slugify(repo.name))}</a></span> &amp;&amp; cat README.md</div>
-<span class="out">${esc(repo.description || 'No description yet.')}<br>${esc(stats)}</span>`;
+  return `<div class="cmd"><span class="p">$</span> cd ~/projects/<span class="path"><a href="${esc(repo.url)}" target="_blank" rel="noopener">${esc(repo.name)}</a></span> &amp;&amp; cat README.md</div>
+<span class="out">${repo.description ? esc(repo.description) + '<br>' : ''}${esc(stats)}${repo.articleUrl
+    ? ` · <a href="${esc(repo.articleUrl)}" aria-label="Read the write-up for ${esc(repo.name)}">Read the write-up</a>` : ''}</span>`;
 }
 
 /** One video, rendered as a "reel" in the tape-deck section. */
@@ -369,7 +370,7 @@ export function homePage({ posts, videos, repos, gear, patreon, youtube, github,
 
 <div class="log-strip"><div class="wrap">
   <span class="prompt">${esc(config.githubUsername || 'admin')}@${esc(slugify(config.siteName))}</span><span>:</span><span class="path">~</span><span>$</span>
-  <span>status — ${posts.length} posts · ${gear.length} gear items tracked · ${repos.length} repos documented · rebuilt from Markdown, no CMS<span class="log-cursor"></span></span>
+  <span>status — ${posts.length} posts · ${gear.length} gear items tracked${github.ok ? ` · ${repos.length} public project${repos.length === 1 ? '' : 's'}` : ''} · rebuilt from Markdown, no CMS<span class="log-cursor"></span></span>
 </div></div>
 
 <section class="tab-sec" id="blog">
@@ -409,13 +410,13 @@ export function homePage({ posts, videos, repos, gear, patreon, youtube, github,
   <div class="wrap">
     <div class="tab-head">
       <span class="tab-num">§ 03</span>
-      <div><h2>Projects ${sampleBadge(github, 'GH_USERNAME')}</h2><p class="tab-lede">Read straight from the source, not a summary of it.</p></div>
+      <div><h2>Projects</h2><p class="tab-lede">Public projects on GitHub and the stories behind them.</p></div>
       <a class="tab-more" href="/projects/">All projects</a>
     </div>
     ${
       projectPreview.length
         ? `<div class="term-window"><div class="term-bar"><i></i><i></i><i></i></div><div class="term-body">${projectPreview.map(termLine).join('\n')}</div></div>`
-        : emptyState('No repositories loaded', 'Set <code>GH_USERNAME</code> to list your public repositories here.')
+        : emptyProjects(github)
     }
   </div>
 </section>
@@ -748,16 +749,24 @@ export function videosPage(youtube) {
   );
 }
 
+function emptyProjects(github) {
+  const profile = `https://github.com/${esc(config.githubUsername)}?tab=repositories`;
+  return emptyState(
+    github.ok ? 'No public projects to show' : 'Project list unavailable',
+    `<a href="${profile}">Browse public repositories on GitHub</a>`
+  );
+}
+
 export function projectsPage(github) {
   const repos = github.repos || [];
+  const stars = repos.reduce((sum, repo) => sum + repo.stars, 0);
+  const synced = github.fetchedAt ? ` · Synced <time datetime="${esc(github.fetchedAt)}">${esc(formatDate(github.fetchedAt))}</time>` : '';
   const body = `
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">github.com/${esc(config.githubUsername)}</div>
+    <div class="eyebrow">github.com/${esc(config.githubUsername)}${synced}</div>
     <h1 class="hero-title">Projects</h1>
-    <p class="hero-lede">Public repositories, pulled straight from GitHub and sorted by stars. ${
-      github.totals?.stars ? `<strong>${github.totals.stars} stars</strong> across everything.` : ''
-    }</p>
+    ${repos.length ? `<p class="hero-lede"><strong>${repos.length} public project${repos.length === 1 ? '' : 's'}</strong> · ${stars} star${stars === 1 ? '' : 's'}. Open a repository for the code or follow a write-up for the story behind it.</p>` : ''}
     <div class="hero-cta">
       <a class="stamp-btn" href="https://github.com/${esc(config.githubUsername)}" target="_blank" rel="noopener">
         ${brandIcons.github} View profile
@@ -771,18 +780,13 @@ export function projectsPage(github) {
     ${
       repos.length
         ? `<div class="term-window"><div class="term-bar"><i></i><i></i><i></i></div><div class="term-body">${repos.map(termLine).join('\n')}</div></div>`
-        : emptyState('No repositories loaded', 'Set <code>GH_USERNAME</code> and re-run the build.')
-    }
-    ${
-      github.sample
-        ? `<div class="callout" style="margin-top:26px">${icons.clock}<span><strong>Showing sample data.</strong> This fills in automatically on the first build with network access — public repo data needs no token.</span></div>`
-        : ''
+        : emptyProjects(github)
     }
   </div>
 </section>`;
 
   return layout(
-    { title: 'Projects', description: `Open-source projects by ${config.authorName}.`, url: '/projects/' },
+    { title: 'Projects', description: `Public GitHub projects by ${config.authorName}.`, url: '/projects/' },
     body,
     { current: '/projects/' }
   );
