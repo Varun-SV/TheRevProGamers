@@ -173,16 +173,16 @@ function footer() {
 </footer>`;
 }
 
-const searchOverlay = `<div class="cmd-overlay" id="cmdOverlay" role="dialog" aria-modal="true" aria-label="Search" aria-hidden="true">
+const searchOverlay = `<dialog class="cmd-overlay" id="cmdOverlay" aria-label="Search">
   <div class="cmd-box">
     <div class="cmd-input-row">
       ${icons.search}
-      <input id="cmdInput" class="cmd-input" type="search" placeholder="Search posts, reviews, projects…" autocomplete="off" spellcheck="false">
+      <input id="cmdInput" aria-label="Search posts, reviews and projects" class="cmd-input" type="search" placeholder="Search posts, reviews, projects…" autocomplete="off" spellcheck="false">
     </div>
     <div class="cmd-results" id="cmdResults"></div>
-    <div class="cmd-foot"><span>↑↓ Navigate</span><span>⏎ Open</span><span>Esc Close</span></div>
+    <div class="cmd-foot"><span>↑↓ Navigate</span><span>⏎ Open</span><button id="cmdClose" type="button">Esc Close</button></div>
   </div>
-</div>`;
+</dialog>`;
 
 /** The page shell every template renders into. */
 export function layout(meta, body, { stats = [], current = '' } = {}) {

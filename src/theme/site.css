@@ -1198,14 +1198,17 @@ a.tag:hover { border-color: var(--gold); color: var(--gold); background: var(--p
 .cmd-overlay {
   position: fixed;
   inset: 0;
-  z-index: 200;
-  display: none;
+  width: 100%; height: 100%;
+  max-width: none; max-height: none;
+  margin: 0; border: 0;
+  color: inherit;
   padding: 12vh 20px 20px;
   background: color-mix(in srgb, var(--ink) 80%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
-.cmd-overlay.open { display: block; animation: fade .18s var(--ease); }
+.cmd-overlay::backdrop { background: transparent; }
+.cmd-overlay[open] { animation: fade .18s var(--ease); }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
 .cmd-box {
@@ -1222,7 +1225,7 @@ a.tag:hover { border-color: var(--gold); color: var(--gold); background: var(--p
 
 .cmd-input-row { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--rule); }
 .cmd-input-row svg { width: 18px; height: 18px; stroke: var(--paper-faint); fill: none; stroke-width: 2; flex: 0 0 auto; }
-.cmd-input { flex: 1; border: 0; background: none; font-size: 1.05rem; color: var(--paper); outline: none; }
+.cmd-input { flex: 1; min-width: 0; border: 0; background: none; font-size: 1.05rem; color: var(--paper); }
 .cmd-input::placeholder { color: var(--paper-faint); }
 
 .cmd-results { max-height: 52vh; overflow-y: auto; }
@@ -1237,8 +1240,14 @@ a.tag:hover { border-color: var(--gold); color: var(--gold); background: var(--p
 .cmd-item-title { font-weight: 600; color: var(--paper); font-size: .97rem; margin-bottom: 3px; }
 .cmd-item-meta { font-family: var(--f-mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--paper-faint); }
 .cmd-empty { padding: 34px 20px; text-align: center; color: var(--paper-faint); font-size: .92rem; }
+.cmd-item:focus-visible { outline-offset: -3px; }
+.cmd-foot button {
+  background: none; border: 0; padding: 4px;
+  text-transform: inherit; letter-spacing: inherit;
+  color: var(--gold); cursor: pointer;
+}
 .cmd-foot {
-  display: flex; gap: 16px;
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
   padding: 10px 20px;
   border-top: 1px solid var(--rule);
   background: var(--panel-2);
