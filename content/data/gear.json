@@ -87,15 +87,15 @@
       "featured": false
     },
     {
-      "id": "sony-stereo-lavalier",
-      "name": "Sony Stereo Lavalier Microphone",
+      "id": "sony-ecm-lv1",
+      "name": "Sony ECM-LV1 Stereo Lavalier Microphone",
       "category": "Audio — Mics & Recorders",
-      "blurb": "A stereo mic that clips to a collar or lapel for hands-free recording.",
+      "blurb": "A clip-on stereo mic with two omnidirectional capsules and a 3.5 mm plug.",
       "why": "",
       "image": "/assets/gear/microphone.svg",
       "url": "",
       "price": "",
-      "tags": ["audio", "sony lav", "sony stereo lav mic", "lav mic", "lavalier", "lapel mic", "clip-on"],
+      "tags": ["audio", "sony ecm lv1", "ecmlv1", "sony lav", "sony stereo lav mic", "sony stereo lavalier", "lapel mic", "clip-on"],
       "featured": false
     },
     {
