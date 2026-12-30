@@ -248,6 +248,11 @@ export function collectTags(posts) {
     .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 }
 
+/** Keep one record per model, including when the kit has a matched pair. */
+export function gearLabel(item) {
+  return item.quantity > 1 ? `${item.name} ×${item.quantity}` : item.name;
+}
+
 /** Gear / affiliate products from content/data/gear.json. */
 export function loadGear() {
   const p = path.join(ROOT, 'content/data/gear.json');

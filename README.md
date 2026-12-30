@@ -130,7 +130,7 @@ Settings ▸ Secrets and variables ▸ Actions
 | `SITE_TAGLINE` | `Games, gear, and things I build.` |
 | `AUTHOR_NAME` | `Varun SV` |
 | `YOUTUBE_HANDLE` | `@therevprogamers` |
-| `PATREON_URL` | `https://www.patreon.com/cw/VarunSV` |
+| `PATREON_URL` | `https://www.patreon.com/cw/varun_sv` |
 | `BMC_URL` / `BMC_USERNAME` | `https://buymeacoffee.com/varunsv` / `varunsv` |
 | `GH_USERNAME` | `Varun-SV` |
 | `PINNED_REPOS` | `TheRevProGamers,other-repo` |

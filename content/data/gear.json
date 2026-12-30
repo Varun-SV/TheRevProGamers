@@ -15,6 +15,18 @@
       "featured": true
     },
     {
+      "id": "sony-zv-e10",
+      "name": "Sony ZV-E10",
+      "category": "Camera",
+      "blurb": "The mirrorless camera in the kit, alongside the Nikon DSLR and DJI action cameras.",
+      "why": "",
+      "image": "/assets/gear/camera.svg",
+      "url": "",
+      "price": "",
+      "tags": ["sony", "zve10", "sony zve10", "zv-e10", "mirrorless", "photography", "video"],
+      "featured": true
+    },
+    {
       "id": "dji-action-2",
       "name": "DJI Action 2 (Power Mod + macro lens)",
       "category": "Camera",
@@ -62,6 +74,18 @@
       "price": "",
       "tags": ["headphones", "open-back", "reference"],
       "featured": true
+    },
+    {
+      "id": "soundcore-q20i",
+      "name": "Soundcore Q20i",
+      "category": "Audio — Personal",
+      "blurb": "Wireless over-ear headphones with active noise cancellation.",
+      "why": "",
+      "image": "/assets/gear/headphones.svg",
+      "url": "",
+      "price": "",
+      "tags": ["anker", "soundcore", "anker soundcore q20i", "headphones", "wireless", "anc"],
+      "featured": false
     },
     {
       "id": "moondrop-aria-2",
@@ -127,8 +151,9 @@
     {
       "id": "bose-soundlink-flex-2",
       "name": "Bose SoundLink Flex Gen 2",
+      "quantity": 2,
       "category": "Audio — Speakers",
-      "blurb": "The expensive one in the collection.",
+      "blurb": "Second-generation SoundLink Flex portable speaker.",
       "why": "",
       "image": "/assets/gear/speaker.svg",
       "url": "",
@@ -137,10 +162,35 @@
       "featured": true
     },
     {
+      "id": "sony-ult-field-1",
+      "name": "Sony ULT FIELD 1",
+      "category": "Audio — Speakers",
+      "blurb": "A compact Bluetooth speaker with a detachable strap and an ULT bass button.",
+      "why": "",
+      "image": "/assets/gear/speaker.svg",
+      "url": "",
+      "price": "",
+      "tags": ["sony", "bluetooth", "speaker", "ult field 1"],
+      "featured": false
+    },
+    {
+      "id": "anker-soundcore-motion-plus",
+      "name": "Anker Soundcore Motion+",
+      "category": "Audio — Speakers",
+      "blurb": "The Motion Plus, with Bluetooth and a 3.5 mm input for wired playback.",
+      "why": "",
+      "image": "/assets/gear/speaker.svg",
+      "url": "",
+      "price": "",
+      "tags": ["anker", "soundcore", "bluetooth", "speaker", "motion plus", "soundcore motion plus", "anker soundcore motion plus"],
+      "featured": false
+    },
+    {
       "id": "tribit-stormbox-blast",
       "name": "Tribit StormBox Blast",
+      "quantity": 2,
       "category": "Audio — Speakers",
-      "blurb": "The big one. Party-sized.",
+      "blurb": "The original StormBox Blast. Party-sized.",
       "why": "",
       "image": "/assets/gear/speaker.svg",
       "url": "",

@@ -64,7 +64,7 @@ export const config = {
   // ── Social / platform handles ──────────────────────────────────────
   youtubeHandle: val('YOUTUBE_HANDLE', 'social.youtubeHandle', '@therevprogamers'),
   youtubeChannelId: val('YOUTUBE_CHANNEL_ID', 'social.youtubeChannelId', ''),
-  patreonUrl: val('PATREON_URL', 'social.patreonUrl', 'https://www.patreon.com/cw/VarunSV'),
+  patreonUrl: val('PATREON_URL', 'social.patreonUrl', 'https://www.patreon.com/cw/varun_sv'),
   bmcUrl: val('BMC_URL', 'social.bmcUrl', 'https://buymeacoffee.com/varunsv'),
   bmcUsername: val('BMC_USERNAME', 'social.bmcUsername', 'varunsv'),
   githubUsername: val('GH_USERNAME', 'social.githubUsername', 'Varun-SV'),
