@@ -170,7 +170,8 @@
     const overlay = $('#cmdOverlay');
     const input = $('#cmdInput');
     const results = $('#cmdResults');
-    if (!overlay || !input || !results) return;
+    const closeButton = $('#cmdClose');
+    if (!overlay || !input || !results || !closeButton) return;
 
     let index = null;
     let loading = false;
@@ -236,21 +237,32 @@
     }
 
     function open() {
-      overlay.classList.add('open');
-      overlay.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
       input.value = '';
+      overlay.showModal();
+      document.body.style.overflow = 'hidden';
       input.focus();
       search();
     }
 
     function close() {
-      overlay.classList.remove('open');
-      overlay.setAttribute('aria-hidden', 'true');
+      overlay.close();
       document.body.style.overflow = '';
     }
 
+    function select(items, i) {
+      selected = i;
+      items.forEach((item, n) => item.classList.toggle('sel', n === selected));
+    }
+
+    // Keep the highlight in step with links reached by Tab.
+    results.addEventListener('focusin', (e) => {
+      const items = $$('.cmd-item', results);
+      const i = items.indexOf(e.target);
+      if (i !== -1) select(items, i);
+    });
     $('#searchTrigger')?.addEventListener('click', open);
+    closeButton.addEventListener('click', close);
+    overlay.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
     input.addEventListener('input', search);
 
     overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
@@ -260,24 +272,35 @@
 
       if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) {
         e.preventDefault();
-        overlay.classList.contains('open') ? close() : open();
+        overlay.open ? close() : open();
         return;
       }
-      if (!overlay.classList.contains('open')) return;
+      if (!overlay.open) return;
 
-      if (e.key === 'Escape') { close(); return; }
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
 
+      if (e.key === 'Tab') {
+        const first = e.shiftKey ? closeButton : input;
+        const last = e.shiftKey ? input : closeButton;
+        if (e.target === last) {
+          e.preventDefault();
+          first.focus();
+        }
+        return;
+      }
+
+      // Let focused links and the close button handle Enter natively.
+      if (e.isComposing || e.target === closeButton) return;
       const items = $$('.cmd-item', results);
       if (!items.length) return;
 
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
-        selected = e.key === 'ArrowDown'
-          ? (selected + 1) % items.length
-          : (selected - 1 + items.length) % items.length;
-        items.forEach((it, i) => it.classList.toggle('sel', i === selected));
+        const delta = e.key === 'ArrowDown' ? 1 : -1;
+        select(items, (selected + delta + items.length) % items.length);
+        if (e.target !== input) items[selected].focus();
         items[selected].scrollIntoView({ block: 'nearest' });
-      } else if (e.key === 'Enter') {
+      } else if (e.key === 'Enter' && e.target === input) {
         e.preventDefault();
         items[selected]?.click();
       }
