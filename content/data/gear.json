@@ -53,14 +53,62 @@
     {
       "id": "dji-mic-mini",
       "name": "DJI Mic Mini",
-      "category": "Creator",
+      "category": "Audio — Mics & Recorders",
       "blurb": "Wireless lav small enough to leave clipped on and forget about.",
       "why": "Audio is where a small channel wins or loses viewers. This is the cheapest fix that actually sticks, because it's the one you'll bother using.",
       "image": "/assets/gear/microphone.svg",
       "url": "",
       "price": "",
-      "tags": ["audio", "youtube", "wireless"],
+      "tags": ["audio", "youtube", "wireless", "microphone", "lavalier"],
       "featured": true
+    },
+    {
+      "id": "boya-by-mm1",
+      "name": "BOYA BY-MM1 Shotgun Microphone",
+      "category": "Audio — Mics & Recorders",
+      "blurb": "A compact on-camera mic with a 3.5 mm plug and no battery to charge.",
+      "why": "",
+      "image": "/assets/gear/microphone.svg",
+      "url": "",
+      "price": "",
+      "tags": ["audio", "boya mm1", "by-mm1", "shotgun mic", "cardioid", "on-camera"],
+      "featured": false
+    },
+    {
+      "id": "zoom-h1",
+      "name": "Zoom H1 Portable Digital Audio Recorder",
+      "category": "Audio — Mics & Recorders",
+      "blurb": "A pocket recorder with two built-in mics arranged in an X/Y pair for stereo recording.",
+      "why": "",
+      "image": "/assets/gear/placeholder.svg",
+      "url": "",
+      "price": "",
+      "tags": ["audio", "zoom h1", "handy recorder", "stereo", "field recorder", "microphones"],
+      "featured": false
+    },
+    {
+      "id": "sony-stereo-lavalier",
+      "name": "Sony Stereo Lavalier Microphone",
+      "category": "Audio — Mics & Recorders",
+      "blurb": "A stereo mic that clips to a collar or lapel for hands-free recording.",
+      "why": "",
+      "image": "/assets/gear/microphone.svg",
+      "url": "",
+      "price": "",
+      "tags": ["audio", "sony lav", "sony stereo lav mic", "lav mic", "lavalier", "lapel mic", "clip-on"],
+      "featured": false
+    },
+    {
+      "id": "cosmic-byte-deimos",
+      "name": "Cosmic Byte Deimos USB Condenser Microphone",
+      "category": "Audio — Mics & Recorders",
+      "blurb": "A desktop condenser mic that plugs straight into a computer over USB.",
+      "why": "",
+      "image": "/assets/gear/microphone.svg",
+      "url": "",
+      "price": "",
+      "tags": ["audio", "cosmic byte", "deimos", "usb mic", "condenser usb mic", "cardioid"],
+      "featured": false
     },
 
     {
