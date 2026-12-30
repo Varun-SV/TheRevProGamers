@@ -3,12 +3,12 @@
   "ok": false,
   "sample": true,
   "configured": false,
-  "url": "https://www.patreon.com/cw/VarunSV",
+  "url": "https://www.patreon.com/cw/varun_sv",
   "campaign": {
     "id": "",
     "name": "TheRevProGamers",
     "summary": "Support the channel and the writing, get things earlier and with fewer edges sanded off.",
-    "url": "https://www.patreon.com/cw/VarunSV",
+    "url": "https://www.patreon.com/cw/varun_sv",
     "image": "",
     "patronCount": null
   },
@@ -21,7 +21,7 @@
       "description": "You keep the lights on. Name on the supporters wall and my genuine thanks.",
       "patronCount": null,
       "image": "",
-      "url": "https://www.patreon.com/cw/VarunSV"
+      "url": "https://www.patreon.com/cw/varun_sv"
     },
     {
       "id": "sample-2",
@@ -31,7 +31,7 @@
       "description": "Posts and videos before they go public, plus the raw notes and benchmark spreadsheets behind each review.",
       "patronCount": null,
       "image": "",
-      "url": "https://www.patreon.com/cw/VarunSV"
+      "url": "https://www.patreon.com/cw/varun_sv"
     },
     {
       "id": "sample-3",
@@ -41,7 +41,7 @@
       "description": "Everything above, plus a say in what gets reviewed next and access to the project repos while they are still ugly.",
       "patronCount": null,
       "image": "",
-      "url": "https://www.patreon.com/cw/VarunSV"
+      "url": "https://www.patreon.com/cw/varun_sv"
     }
   ],
   "patronCount": null

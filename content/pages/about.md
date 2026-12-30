@@ -35,4 +35,4 @@ If you want the full architecture, including the two things that didn't work, [I
 
 Corrections and "you're wrong about X" are genuinely welcome — the repository takes issues and pull requests, and a typo fix is a perfectly good first contribution.
 
-If any of this has been useful, [Patreon](https://www.patreon.com/cw/VarunSV) and [Buy Me a Coffee](https://buymeacoffee.com/varunsv) are how the hardware gets paid for.
+If any of this has been useful, [Patreon](https://www.patreon.com/cw/varun_sv) and [Buy Me a Coffee](https://buymeacoffee.com/varunsv) are how the hardware gets paid for.
