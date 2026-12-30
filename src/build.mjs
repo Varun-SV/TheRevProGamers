@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { config, ROOT, enabled } from './lib/config.mjs';
-import { loadPosts, loadPages, loadGear, collectTags, slugify, esc } from './lib/content.mjs';
+import { loadPosts, loadPages, loadGear, gearLabel, collectTags, slugify, esc } from './lib/content.mjs';
 import { loadAllData } from './lib/data.mjs';
 import * as T from './lib/templates.mjs';
 
@@ -336,7 +336,7 @@ async function build() {
         kind: 'Project',
       })),
       ...gear.map((g) => ({
-        title: g.name,
+        title: gearLabel(g),
         url: '/gear/',
         description: g.blurb,
         tags: g.tags || [],

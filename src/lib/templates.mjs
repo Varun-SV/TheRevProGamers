@@ -5,7 +5,7 @@
  */
 
 import { config, nav, enabled } from './config.mjs';
-import { esc, formatDate, slugify } from './content.mjs';
+import { esc, formatDate, gearLabel, slugify } from './content.mjs';
 import { icons, brandIcons } from './icons.mjs';
 
 const initials = (name) =>
@@ -294,9 +294,10 @@ function reel(video) {
 /** One gear item, pinned to the pegboard with an inventory-tag number. */
 function pegTag(item, index) {
   const tagNum = String(index + 1).padStart(3, '0');
+  const label = esc(gearLabel(item));
   const name = item.url
-    ? `<a href="${esc(item.url)}" target="_blank" rel="noopener sponsored">${esc(item.name)}</a>`
-    : esc(item.name);
+    ? `<a href="${esc(item.url)}" target="_blank" rel="noopener sponsored">${label}</a>`
+    : label;
   return `<div class="peg-tag"><b>${name}</b><span>#${tagNum} · ${esc(item.category || 'gear')}</span></div>`;
 }
 
@@ -311,7 +312,7 @@ function gearCard(item) {
       ${item.category ? `<span>${esc(item.category)}</span>` : ''}
       ${item.rating ? `<span class="score"><span class="score-value">${item.rating}</span><span class="score-max">/10</span></span>` : ''}
     </div>
-    <h3 class="card-title">${esc(item.name)}</h3>
+    <h3 class="card-title">${esc(gearLabel(item))}</h3>
     <p class="card-desc">${esc(item.blurb || '')}</p>
     ${item.why ? `<p class="gear-why">${esc(item.why)}</p>` : ''}
     <div class="card-foot">
@@ -789,13 +790,14 @@ export function projectsPage(github) {
 }
 
 export function gearPage(gear) {
+  const units = gear.reduce((sum, item) => sum + (item.quantity ?? 1), 0);
   const categories = [...new Set(gear.map((g) => g.category || 'Other'))];
   const body = `
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">Affiliate links</div>
+    <div class="eyebrow">${gear.length} models · ${units} units</div>
     <h1 class="hero-title">The gear list</h1>
-    <p class="hero-lede">Everything I actually use, not everything I've been sent. If something is on this list it's because it survived real work.</p>
+    <p class="hero-lede">The cameras, audio gear and devices I own. A ×2 means I have two of the same model.</p>
   </div>
 </section>
 
