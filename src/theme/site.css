@@ -1465,7 +1465,7 @@ a.tag:hover { border-color: var(--gold); color: var(--gold); background: var(--p
 .term-bar i:nth-child(1) { background: var(--crimson); }
 .term-bar i:nth-child(2) { background: var(--gold); }
 .term-bar i:nth-child(3) { background: var(--phosphor); }
-.term-body { padding: 20px 22px 24px; font-family: var(--f-mono); font-size: .86rem; color: #c9d1d9; line-height: 1.85; overflow-x: auto; }
+.term-body { padding: 20px 22px 24px; font-family: var(--f-mono); font-size: .86rem; color: #c9d1d9; line-height: 1.85; overflow-wrap: anywhere; overflow-x: auto; }
 .term-body .cmd { display: block; }
 .term-body .cmd a { color: inherit; }
 .term-body .p { color: var(--phosphor); }

@@ -22,15 +22,15 @@ function headers() {
   return h;
 }
 
-/** Repos the site should never surface. */
-function isHidden(repo, pinned) {
-  if (pinned.includes(repo.name.toLowerCase())) return false;
+// A pin is a sorting preference, never evidence of public visibility.
+function isPublicProject(repo) {
+  const owner = config.githubUsername.toLowerCase();
   return (
-    repo.private ||
-    repo.archived ||
-    repo.disabled ||
-    repo.fork ||
-    repo.name.toLowerCase() === config.githubUsername.toLowerCase() // profile README repo
+    repo?.private === false &&
+    repo.visibility === 'public' &&
+    repo.owner?.login?.toLowerCase() === owner &&
+    typeof repo.name === 'string' && repo.name.toLowerCase() !== owner &&
+    !repo.archived && !repo.disabled && !repo.fork
   );
 }
 
@@ -72,11 +72,12 @@ export async function fetchGitHub({ limit = 24, pinned = [] } = {}) {
   if (!repoRes.ok) return { ...empty, error: repoRes.error };
 
   const all = Array.isArray(repoRes.data) ? repoRes.data : [];
-  const visible = all.filter((r) => !isHidden(r, pinnedLower));
+  const visible = all.filter(isPublicProject);
 
   const repos = visible
     .map((r) => ({
       id: r.id,
+      visibility: r.visibility,
       name: r.name,
       fullName: r.full_name,
       description: r.description || '',

@@ -22,9 +22,8 @@ npm install
 npm run dev          # build + serve on http://localhost:3000
 ```
 
-It runs with **no configuration at all**. Every unset integration falls back to
-sample data in `content/data/fallback/`, marked with a "Sample" badge naming
-the secret that would replace it.
+It runs with **no configuration at all**. Video and Patreon samples are marked
+with a "Sample" badge. Run `npm run fetch:build` to populate the project list.
 
 | Command | What it does |
 |---|---|
@@ -35,6 +34,20 @@ the secret that would replace it.
 | `npm start` | Serve `dist/` plus the live `/api/*` layer (Railway) |
 | `npm run new -- "Title"` | Scaffold a new post with correct front matter |
 | `npm run crosspost` | Cross-post the newest post (see below) |
+
+### Public projects
+
+The Projects page, homepage preview and project search results use the same
+GitHub snapshot. Only public, active, non-fork repositories owned by
+`GH_USERNAME` qualify. The profile README is excluded. `PINNED_REPOS` changes
+the order only. A matching project article adds a link beside its repository.
+
+A failed GitHub refresh clears the previous list and shows a profile link.
+After changing visibility, run a fresh fetch and build or use the existing
+refresh workflow. Already deployed static pages change on the next successful
+deployment. Separately authored blog posts are independent of the list.
+
+Run `node --test tests/*.test.mjs` to check project filtering offline.
 
 ---
 
