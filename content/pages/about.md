@@ -20,7 +20,7 @@ This site exists because video is a bad archive. A number mentioned in minute fo
 ## The rules
 
 - **No sponsored verdicts.** Sponsorships pay for videos, never for opinions. No brand sees a review before publication and no brand changes a score.
-- **Affiliate links are labelled.** They're marked inline and disclosed at the top of any page carrying them. They cost you nothing and don't influence what makes a list — the two items I criticise hardest in [my gear post](/blog/gear-i-actually-use/) have affiliate links too.
+- **Affiliate links are labelled.** They're marked inline and disclosed at the top of any page carrying them. They cost you nothing and don't influence what goes on [my gear list](/gear/).
 - **Free hardware is declared** in the post, at the top, not buried in a description.
 - **Corrections stay visible.** When I'm wrong, the correction is dated and stays in the post rather than being quietly edited away.
 - **Numbers come with methodology.** A benchmark without its conditions is decoration.
