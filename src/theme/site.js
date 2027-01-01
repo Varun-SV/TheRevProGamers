@@ -45,17 +45,32 @@
     const nav = $('#siteNav');
     if (!toggle || !nav) return;
 
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
+    function setOpen(open) {
+      nav.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', String(open));
+    }
+
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    nav.addEventListener('click', (e) => {
+      if (e.target.closest('a')) setOpen(false);
     });
 
-    nav.addEventListener('click', (e) => {
-      if (e.target.closest('a')) {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
+    // Search can open from a nav link via the keyboard. Let the dialog
+    // handle its own Escape and restore focus to that still-visible link.
+    function dismissOutside(e) {
+      if (!nav.classList.contains('open') || e.target.closest?.('dialog')) return;
+      if (!nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+    }
+    document.addEventListener('focusin', dismissOutside);
+    document.addEventListener('click', dismissOutside);
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !nav.classList.contains('open') || e.target.closest?.('dialog')) return;
+      setOpen(false);
+      toggle.focus();
     });
+
+    // Don't reopen a stale mobile menu on returning from a wider layout.
+    window.matchMedia?.('(max-width: 860px)').addEventListener?.('change', () => setOpen(false));
   }
 
   /* ── Reading progress + scroll-to-top ───────────────────────────── */
