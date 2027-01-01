@@ -375,6 +375,8 @@ body::after {
   transform-origin: left;
   transition: transform .3s var(--ease);
 }
+/* Keep the entire focus ring inside the scrolling navigation strip. */
+.nav-link:focus-visible { outline-offset: -3px; }
 .nav-link:hover { color: var(--paper); }
 .nav-link:hover::after { transform: scaleX(1); }
 .nav-link[aria-current='page'] { color: var(--gold); }
